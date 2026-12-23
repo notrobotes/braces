@@ -205,6 +205,16 @@ describe('bash tests', () => {
       equal('z{a,b{,c}d', ['z{a,bd', 'z{a,bcd']);
     });
 
+    it('should preserve nested parentheses in unclosed braces', () => {
+      assert.deepEqual(braces('{{*(()', { expand: true }), ['{{*(()']);
+      equal('{()', ['{()']);
+      equal('foo{bar((baz))', ['foo{bar((baz))']);
+    });
+
+    it('should expand sets inside parentheses in unclosed braces', () => {
+      equal('{({a,b})', ['{(a)', '{(b)']);
+    });
+
     it('should handle invalid braces in `bash mode`:', () => {
       equal('a{b{c{d,e}f}g}h', ['a{b{cdf}g}h', 'a{b{cef}g}h']);
       equal('f{x,y{{g,z}}h}', ['fx', 'fy{g}h', 'fy{z}h']);
